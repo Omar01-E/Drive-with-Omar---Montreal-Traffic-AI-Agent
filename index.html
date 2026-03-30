@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drive with Omar – Montreal Traffic Intelligence Agent</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div id="header-left">
+        <h1>Drive with Omar</h1>
+        <span>Montreal Traffic Intelligence Agent</span>
+        <span id="byline">by Omar El Akrae</span>
+      </div>
+      <div id="header-right">
+        <div id="status-badge">
+          <span id="status-dot"></span>
+          <span id="status-text">Live</span>
+        </div>
+        <div id="timer-box">
+          Next rescore: <span id="countdown">12</span>s
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <div id="main">
+
+      <!-- LEFT PANEL: route cards -->
+      <div id="left-panel">
+
+        <div id="origin-dest">
+          <div class="od-row">
+            <span class="od-label">FROM</span>
+            <select id="origin-select">
+              <option value="45.5017,-73.5673">Downtown Montreal</option>
+              <option value="45.4972,-73.6131">NDG</option>
+              <option value="45.5236,-73.5878">Plateau-Mont-Royal</option>
+              <option value="45.4657,-73.7443">Dorval</option>
+            </select>
+          </div>
+          <div class="od-row">
+            <span class="od-label">TO</span>
+            <select id="dest-select">
+              <option value="45.5088,-73.5540">Old Montreal</option>
+              <option value="45.5312,-73.6218">Outremont</option>
+              <option value="45.4830,-73.5736">Verdun</option>
+              <option value="45.5580,-73.7117">Laval</option>
+            </select>
+          </div>
+          <button id="run-btn">Analyze Routes</button>
+        </div>
+
+        <div id="route-cards"></div>
+
+        <div id="legend">
+          <h3>Incident Overlays</h3>
+          <div class="legend-row"><span class="leg-dot" style="background:#e74c3c"></span> Accident</div>
+          <div class="legend-row"><span class="leg-dot" style="background:#f39c12"></span> Construction</div>
+          <div class="legend-row"><span class="leg-dot" style="background:#3498db"></span> Traffic Signal</div>
+          <div class="legend-row"><span class="leg-dot" style="background:#9b59b6"></span> Speed Camera</div>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div id="map-container">
+        <div id="map"></div>
+        <div id="score-overlay">
+          <div id="score-title">AI Score</div>
+          <div id="score-bars"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM: live simulation log -->
+    <div id="bottom-panel">
+      <div id="log-header">
+        <span>Live Simulation Log</span>
+        <span id="log-count">0 events</span>
+      </div>
+      <div id="log-feed"></div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="agent.js"></script>
+</body>
+</html>
